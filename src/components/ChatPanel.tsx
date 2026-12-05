@@ -77,13 +77,13 @@ export default function ChatPanel({ messages, myId, onSend }: ChatPanelProps) {
           value={text}
           onChange={(e) => setText(e.target.value)}
           maxLength={200}
-          placeholder="Type a message..."
-          className="flex-1 min-w-0 bg-gray-900 border border-gray-700 rounded-lg px-2.5 py-1.5 text-xs text-white placeholder:text-gray-600 focus:outline-none focus:border-green-600"
+          placeholder="Message table..."
+          className="flex-1 min-w-0 min-h-[44px] sm:min-h-[34px] bg-gray-900 border border-gray-700 rounded-lg px-2.5 py-1.5 text-base sm:text-xs text-white placeholder:text-gray-500 focus:outline-none focus:border-green-600"
         />
         <button
           type="submit"
           disabled={!text.trim()}
-          className="bg-green-600 hover:bg-green-500 disabled:bg-gray-700 disabled:text-gray-500 text-white text-xs font-bold px-2.5 py-1.5 rounded-lg transition-colors"
+          className="min-h-[44px] sm:min-h-[34px] bg-green-600 hover:bg-green-500 disabled:bg-gray-700 disabled:text-gray-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition-colors"
         >
           Send
         </button>

@@ -63,7 +63,7 @@ export default function MobileLandscapeBoard({
   return (
     <div className="h-[100dvh] flex flex-col" style={{ background: D.cardBg }}>
       {toastEl}
-      <div className="flex-none px-3 py-1 flex items-center justify-between" style={{ borderBottom: `1px solid ${surfaces.goldLight}`, background: "rgba(10,40,22,0.95)" }}>
+      <div className="flex-none px-3 py-1 pl-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))] flex items-center justify-between" style={{ borderBottom: `1px solid ${surfaces.goldLight}`, background: "rgba(10,40,22,0.95)" }}>
         <div className="flex items-baseline gap-2 min-w-0">
           <span className="font-serif font-black" style={{ fontSize: 16, color: D.goldBright }}>Ding</span>
           <span className="text-[9px] font-black uppercase truncate max-w-20" style={{ color: D.gold }}>
@@ -123,7 +123,7 @@ export default function MobileLandscapeBoard({
         )}
       </div>
 
-      <div className="flex-none px-3 py-1.5" style={{ borderTop: `1px solid ${surfaces.goldFaint}`, background: D.cardBg }}>
+      <div className="flex-none px-3 py-1.5 pl-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))] pb-[max(0.375rem,env(safe-area-inset-bottom))]" style={{ borderTop: `1px solid ${surfaces.goldFaint}`, background: D.cardBg }}>
         {(incomingRequests.length > 0 || outgoingRequests.length > 0) && (
           <div className="flex gap-3 mb-1.5 overflow-x-auto">
             {incomingRequests.map((req) => (

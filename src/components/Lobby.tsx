@@ -88,7 +88,7 @@ export default function Lobby({ gameState, myId, code, onSend, onLeave }: LobbyP
       <div
         className="hidden md:flex flex-1 items-center justify-center relative"
         style={{
-          backgroundImage: "url('/felt.png')",
+          backgroundImage: "url('/felt.webp')",
           backgroundRepeat: "repeat",
           backgroundSize: "256px 256px",
           backgroundColor: D.feltLight,
@@ -149,12 +149,10 @@ export default function Lobby({ gameState, myId, code, onSend, onLeave }: LobbyP
         </div>
       </div>
 
-      {/* Right rail — fits a 720px viewport without scrolling */}
       <div
-        className="flex-1 md:flex-none md:w-[380px] flex flex-col gap-3 p-4 min-h-0"
+        className="flex-1 md:flex-none md:w-[380px] flex flex-col gap-3 p-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))] min-h-0"
         style={{ background: D.cardBg, borderLeft: `1px solid ${D.panelBorder}` }}
       >
-        {/* Header: brand + room code (this is the only place these appear when felt is hidden) */}
         <div className="flex items-center justify-between gap-3 md:hidden">
           <div className="flex items-baseline gap-2 min-w-0">
             <span className="font-serif text-2xl font-black" style={{ color: D.goldBright }}>
@@ -170,15 +168,15 @@ export default function Lobby({ gameState, myId, code, onSend, onLeave }: LobbyP
           <button
             type="button"
             onClick={handleCopyLink}
-            className="text-[10px] font-bold rounded-full px-2.5 py-1 flex-shrink-0"
+            className="min-h-[44px] text-xs font-bold rounded-full px-3.5 py-2 flex-shrink-0"
             style={{
               background: surfaces.tagBg,
-              color: D.sub,
+              color: D.goldBright,
               border: `1px solid ${D.panelBorder}`,
             }}
             aria-label="Copy invite link"
           >
-            {copied ? "✓" : "⧉ Copy"}
+            {copied ? "✓ Copied" : "⧉ Copy link"}
           </button>
         </div>
 
@@ -249,7 +247,7 @@ export default function Lobby({ gameState, myId, code, onSend, onLeave }: LobbyP
                     type="button"
                     onClick={() => onSend({ type: "kick", playerId: p.id })}
                     aria-label={`Remove ${p.name}`}
-                    className="w-6 h-6 rounded-full flex items-center justify-center text-sm font-bold leading-none transition-colors hover:bg-red-900/40 hover:text-red-300"
+                    className="w-9 h-9 sm:w-7 sm:h-7 rounded-full flex items-center justify-center text-sm font-bold leading-none transition-colors hover:bg-red-900/40 hover:text-red-300 flex-shrink-0"
                     style={{
                       background: surfaces.faintFill,
                       color: D.muted,
@@ -274,7 +272,7 @@ export default function Lobby({ gameState, myId, code, onSend, onLeave }: LobbyP
                   type="button"
                   onClick={() => onSend({ type: "addBot" })}
                   disabled={!canAddBot}
-                  className="rounded-lg px-3 py-1.5 text-xs font-bold tracking-wide transition-all active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed flex-shrink-0"
+                  className="min-h-[44px] sm:min-h-[36px] rounded-lg px-3.5 py-2 text-xs font-bold tracking-wide transition-all active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed flex-shrink-0"
                   style={{
                     background: surfaces.panelOverlay,
                     color: D.goldBright,
@@ -296,7 +294,7 @@ export default function Lobby({ gameState, myId, code, onSend, onLeave }: LobbyP
 
           {isCreator && (
             <div className="flex flex-col gap-2">
-              <SettingRow label="Hands per player" hint={`${playerCount}p x ${gameState.handsPerPlayer}h = ${playerCount * gameState.handsPerPlayer} hands`}>
+              <SettingRow label="Hands per player" hint={`${playerCount}p × ${gameState.handsPerPlayer}h = ${playerCount * gameState.handsPerPlayer} ${playerCount * gameState.handsPerPlayer === 1 ? "hand" : "hands"}`}>
                 {[1, 2, 3, 4, 5, 6].map((n) => (
                   <PillToggle
                     key={n}
@@ -339,7 +337,7 @@ export default function Lobby({ gameState, myId, code, onSend, onLeave }: LobbyP
               type="button"
               onClick={() => onSend({ type: "start" })}
               disabled={!canStart}
-              className="w-full py-3 rounded-xl font-black text-sm tracking-wide transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full min-h-[48px] py-3 rounded-xl font-black text-sm tracking-wide transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
               style={
                 canStart
                   ? {
@@ -354,12 +352,12 @@ export default function Lobby({ gameState, myId, code, onSend, onLeave }: LobbyP
                     }
               }
             >
-              {canStart ? "Start the game" : "Need at least 2 players"}
+              {canStart ? "Start the game" : "Add a player or bot to start"}
             </button>
             <button
               type="button"
               onClick={onLeave}
-              className="w-full text-xs font-bold py-1 transition-colors hover:underline"
+              className="w-full min-h-[44px] sm:min-h-[32px] text-xs font-bold py-1.5 transition-colors hover:underline"
               style={{ background: "transparent", color: D.muted, border: "none" }}
             >
               Leave table
@@ -373,13 +371,13 @@ export default function Lobby({ gameState, myId, code, onSend, onLeave }: LobbyP
                 style={{ borderColor: D.accent, borderTopColor: "transparent" }}
               />
               <p className="text-sm" style={{ color: D.sub }}>
-                Waiting for the host to start…
+                Waiting for host…
               </p>
             </div>
             <button
               type="button"
               onClick={onLeave}
-              className="w-full py-2 rounded-xl font-bold text-sm tracking-wide transition-all active:scale-95"
+              className="w-full min-h-[44px] py-2.5 rounded-xl font-bold text-sm tracking-wide transition-all active:scale-95"
               style={{
                 background: "transparent",
                 color: D.muted,
@@ -443,7 +441,7 @@ function PillToggle({
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className="flex-1 h-8 rounded-md text-xs font-black transition-all active:scale-95 disabled:cursor-not-allowed"
+      className="flex-1 min-h-[44px] sm:min-h-[34px] rounded-md text-xs font-black transition-all active:scale-95 disabled:cursor-not-allowed"
       style={
         active
           ? {

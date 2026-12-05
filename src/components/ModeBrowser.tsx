@@ -523,7 +523,7 @@ export default function ModeBrowser({
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Search flush, hidden, wild..."
-                className="h-9 rounded-md px-3 text-sm font-bold outline-none"
+                className="min-h-[44px] sm:min-h-[36px] rounded-md px-3 text-base sm:text-sm font-bold outline-none"
                 style={{ background: surfaces.darkIconBg, color: D.goldBright, border: `1px solid ${surfaces.dividerLine}` }}
                 aria-label="Search game modes"
               />
@@ -531,7 +531,7 @@ export default function ModeBrowser({
                 type="button"
                 onClick={surpriseMe}
                 disabled={disabled}
-                className="h-9 px-4 rounded-md text-xs font-black uppercase tracking-wide disabled:opacity-45 disabled:cursor-not-allowed"
+                className="min-h-[44px] sm:min-h-[36px] px-4 rounded-md text-xs font-black uppercase tracking-wide disabled:opacity-45 disabled:cursor-not-allowed"
                 style={{ background: D.goldButton, color: D.ink, border: "none" }}
               >
                 Surprise me

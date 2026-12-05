@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { AcquireRequest, ClientMessage, GameState, Hand } from "@/lib/types";
 import { END_GAME_CONFIRM_MS } from "@/lib/constants";
 import { filterHandsByPlayer, findHandById, findPlayerById } from "@/lib/utils";
@@ -83,7 +83,7 @@ export function useGameBoard(
   const isCreator = myPlayer?.isCreator ?? false;
   const isReady = myPlayer?.ready ?? false;
 
-  function handleEndGameClick() {
+  const handleEndGameClick = useCallback(() => {
     if (!confirmingEnd) {
       setConfirmingEnd(true);
       confirmTimerRef.current = setTimeout(() => setConfirmingEnd(false), END_GAME_CONFIRM_MS);
@@ -92,15 +92,15 @@ export function useGameBoard(
       setConfirmingEnd(false);
       onSend({ type: "endGame" });
     }
-  }
+  }, [confirmingEnd, onSend]);
 
-  function handleReady(ready: boolean) {
+  const handleReady = useCallback((ready: boolean) => {
     onSend({ type: "ready", ready });
-  }
+  }, [onSend]);
 
-  function handleSendChat(text: string) {
+  const handleSendChat = useCallback((text: string) => {
     onSend({ type: "chat", text });
-  }
+  }, [onSend]);
 
   const allReady = gameState.players.every((p) => p.ready);
   const hasUnclaimedSlots = localRanking.some((slot) => slot === null);
@@ -138,18 +138,37 @@ export function useGameBoard(
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [gameState.hands, gameState.phase, gameState.players, gameState.ranking, gameState.revealIndex, gameState.score, hasUnclaimedSlots, myId, myPlayer?.ready, onSend]);
 
-  const rankMap = new Map<string, number>();
-  localRanking.forEach((id, i) => { if (id !== null) rankMap.set(id, i + 1); });
+  const rankMap = useMemo(() => {
+    const map = new Map<string, number>();
+    localRanking.forEach((id, i) => { if (id !== null) map.set(id, i + 1); });
+    return map;
+  }, [localRanking]);
 
-  const incomingRequests = gameState.acquireRequests.filter((req) => {
-    const recipientHand = findHandById(gameState.hands, req.recipientHandId);
-    return recipientHand?.playerId === myId;
-  });
-  const outgoingRequests = gameState.acquireRequests.filter((req) => req.initiatorId === myId);
+  const incomingRequests = useMemo(
+    () =>
+      gameState.acquireRequests.filter((req) => {
+        const recipientHand = findHandById(gameState.hands, req.recipientHandId);
+        return recipientHand?.playerId === myId;
+      }),
+    [gameState.acquireRequests, gameState.hands, myId]
+  );
 
-  const displayState: GameState = { ...gameState, ranking: localRanking };
+  const outgoingRequests = useMemo(
+    () => gameState.acquireRequests.filter((req) => req.initiatorId === myId),
+    [gameState.acquireRequests, myId]
+  );
+
+  const displayState = useMemo<GameState>(
+    () => ({ ...gameState, ranking: localRanking }),
+    [gameState, localRanking]
+  );
+
   const totalHands = localRanking.length;
-  const myHands = filterHandsByPlayer(gameState.hands, myId);
+
+  const myHands = useMemo(
+    () => filterHandsByPlayer(gameState.hands, myId),
+    [gameState.hands, myId]
+  );
 
   return {
     localRanking, selectedHandId, selectedSlot,

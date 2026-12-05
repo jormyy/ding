@@ -1,13 +1,15 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import type { ClientMessage, GameState } from "@/lib/types";
 import { useGameBoard } from "@/hooks/useGameBoard";
 import PortraitWarning from "./game/PortraitWarning";
-import MobileLandscapeBoard from "./game/MobileLandscapeBoard";
 import DesktopBoard from "./game/DesktopBoard";
-import DealChoiceBoard from "./DealChoiceBoard";
-import DraftFromFlopBoard from "./dealChoice/DraftFromFlopBoard";
 import { D } from "@/lib/theme";
+
+const MobileLandscapeBoard = dynamic(() => import("./game/MobileLandscapeBoard"));
+const DealChoiceBoard = dynamic(() => import("./DealChoiceBoard"));
+const DraftFromFlopBoard = dynamic(() => import("./dealChoice/DraftFromFlopBoard"));
 
 interface GameBoardProps {
   gameState: GameState;

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 import type { CardMeta, DisplayedCard, Suit } from "@/lib/types";
 import { isRed } from "@/lib/deckUtils";
 import { TAROT_NAMES, arcanaIndex } from "@/lib/tarotMetadata";
@@ -113,7 +113,7 @@ interface CardFaceProps {
   suitStripped?: boolean;
 }
 
-export function CardFace({ card, small = false, tiny = false, suitStripped = false }: CardFaceProps) {
+export const CardFace = memo(function CardFace({ card, small = false, tiny = false, suitStripped = false }: CardFaceProps) {
   const sizeKey: SizeKey = tiny ? "tiny" : small ? "small" : "default";
   const dims = CARD_DIMENSIONS[sizeKey];
 
@@ -237,11 +237,11 @@ export function CardFace({ card, small = false, tiny = false, suitStripped = fal
       {meta === "trickster" && <TricksterMark size={sizeKey} />}
     </div>
   );
-}
+});
 
 const CARD_BACK_STRIPE = "bg-[repeating-linear-gradient(45deg,rgba(255,255,255,0.05)_0px,rgba(255,255,255,0.05)_2px,transparent_2px,transparent_8px)]";
 
-export function CardBack({ small = false, tiny = false }: { small?: boolean; tiny?: boolean }) {
+export const CardBack = memo(function CardBack({ small = false, tiny = false }: { small?: boolean; tiny?: boolean }) {
   const sizeKey: SizeKey = tiny ? "tiny" : small ? "small" : "default";
   const dims = CARD_DIMENSIONS[sizeKey];
   return (
@@ -258,4 +258,4 @@ export function CardBack({ small = false, tiny = false }: { small?: boolean; tin
       </div>
     </div>
   );
-}
+});
