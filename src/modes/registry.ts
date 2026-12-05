@@ -34,7 +34,6 @@ export function registerMode(view: GameModeView): void {
   registry.set(view.id, view);
 }
 
-/** Look up a mode by id, or null if not registered. */
 export function getMode(id: string): GameModeView | null {
-  return registry.get(id) ?? null;
+  return registry.get(id) ?? registry.get("ding") ?? null;
 }

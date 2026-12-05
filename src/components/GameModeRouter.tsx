@@ -10,17 +10,17 @@
  * for free.
  */
 
+import dynamic from "next/dynamic";
 import { useGameSession } from "@/contexts/GameSession";
 import { NotificationToasts } from "@/components/NotificationToasts";
-import Lobby from "@/components/Lobby";
-import GameBoard from "@/components/GameBoard";
-import Reveal from "@/components/Reveal";
 import LoadingScreen from "@/components/LoadingScreen";
 import ConnectionErrorScreen from "@/components/ConnectionErrorScreen";
 import { getMode } from "@/modes/registry";
-// Side-effect import: registers Ding's view in the registry. Future modes
-// register the same way (one import to wire them up).
 import "@/modes/ding/view";
+
+const Lobby = dynamic(() => import("@/components/Lobby"));
+const GameBoard = dynamic(() => import("@/components/GameBoard"));
+const Reveal = dynamic(() => import("@/components/Reveal"));
 
 export function GameModeRouter() {
   const session = useGameSession();

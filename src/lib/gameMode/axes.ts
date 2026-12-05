@@ -45,7 +45,12 @@ export const SELECT_SUB_TAGS: readonly SelectSubTag[] = [
   "expose-choice",
 ];
 
+const axesCache = new WeakMap<DingGameModeDefinition, readonly ModeAxis[]>();
+const haystackCache = new WeakMap<DingGameModeDefinition, string>();
+
 export function modeAxes(mode: DingGameModeDefinition): readonly ModeAxis[] {
+  const cached = axesCache.get(mode);
+  if (cached) return cached;
   const axes: ModeAxis[] = [];
   if (mode.phaseEffects) axes.push("Events");
   if (mode.infoFeatures) axes.push("Info");
@@ -89,6 +94,7 @@ export function modeAxes(mode: DingGameModeDefinition): readonly ModeAxis[] {
   }
   if (mode.score !== "high") axes.push("Objective");
   if (axes.length === 0) axes.push("Deal");
+  axesCache.set(mode, axes);
   return axes;
 }
 
@@ -105,18 +111,22 @@ export function modeChaosLevel(mode: DingGameModeDefinition): number {
 export function modeMatchesQuery(mode: DingGameModeDefinition, query: string): boolean {
   const needle = query.trim().toLowerCase();
   if (!needle) return true;
-  const haystack = [
-    mode.id,
-    mode.name,
-    mode.shortName,
-    mode.summary,
-    mode.detail,
-    mode.tier,
-    ...modeAxes(mode),
-    ...mode.tags,
-  ]
-    .join(" ")
-    .toLowerCase();
+  let haystack = haystackCache.get(mode);
+  if (haystack === undefined) {
+    haystack = [
+      mode.id,
+      mode.name,
+      mode.shortName,
+      mode.summary,
+      mode.detail,
+      mode.tier,
+      ...modeAxes(mode),
+      ...mode.tags,
+    ]
+      .join(" ")
+      .toLowerCase();
+    haystackCache.set(mode, haystack);
+  }
   return haystack.includes(needle);
 }
 

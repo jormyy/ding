@@ -321,15 +321,23 @@ export class MaskBroadcaster {
     state: ServerGameState,
     connections: Map<string, Party.Connection>
   ): void {
-    // Build connId → playerId once instead of state.players.find per connection.
     const playerByConn = new Map<string, string>();
     for (const p of state.players) playerByConn.set(p.connId, p.id);
 
     const version = state.mutationVersion;
+    const isSharedView =
+      (state.phase === "lobby" || (state.phase === "reveal" && state.score !== null)) &&
+      !(state.modeInfo ?? []).some((info) => info.kind === "announce" && info.audience === "player");
+
+    let sharedPayload: string | null = null;
+    if (isSharedView && connections.size > 0) {
+      sharedPayload = JSON.stringify({ type: "state", state: buildClientState(state, "") });
+    }
+
     for (const [connId, conn] of connections) {
       const playerId = playerByConn.get(connId) ?? "";
-      const clientState = buildClientState(state, playerId);
-      const payload = JSON.stringify({ type: "state", state: clientState });
+      const payload =
+        sharedPayload ?? JSON.stringify({ type: "state", state: buildClientState(state, playerId) });
       const previous = this.cacheByPlayer.get(playerId);
       if (previous && previous.version === version && previous.payload === payload) continue;
       this.cacheByPlayer.set(playerId, { payload, version });

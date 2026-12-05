@@ -18,13 +18,20 @@ export default function RoomPage() {
   const [showNameModal, setShowNameModal] = useState(false);
 
   useEffect(() => {
-    const storedName = sessionStorage.getItem("ding-player-name");
-    if (storedName) setPlayerName(storedName);
-    else setShowNameModal(true);
+    const storedName =
+      sessionStorage.getItem("ding-player-name") ??
+      localStorage.getItem("ding-player-name");
+    if (storedName) {
+      sessionStorage.setItem("ding-player-name", storedName);
+      setPlayerName(storedName);
+    } else {
+      setShowNameModal(true);
+    }
   }, []);
 
   function handleNameSubmit(name: string) {
     sessionStorage.setItem("ding-player-name", name);
+    localStorage.setItem("ding-player-name", name);
     setPlayerName(name);
     setShowNameModal(false);
   }

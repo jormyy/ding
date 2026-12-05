@@ -11,14 +11,19 @@ const playfair = Playfair_Display({
 
 export const metadata: Metadata = {
   title: "Ding",
-  description: "A multiplayer poker hand ranking game",
+  description: "Multiplayer poker hand ranking",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+    title: "Ding",
+  },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
+  viewportFit: "cover",
+  themeColor: "#0c2b18",
 };
 
 export default function RootLayout({

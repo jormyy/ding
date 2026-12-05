@@ -81,7 +81,7 @@ export default function DealChoiceBoard({
       <div
         className="flex-1 min-h-0 overflow-y-auto"
         style={{
-          background: `url('/felt.png') repeat, ${D.feltLight}`,
+          background: `url('/felt.webp') repeat, ${D.feltLight}`,
           backgroundSize: "256px 256px",
         }}
       >

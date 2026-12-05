@@ -1,7 +1,7 @@
 "use client";
 
 const feltBg = {
-  backgroundImage: "url('/felt.png')",
+  backgroundImage: "url('/felt.webp')",
   backgroundRepeat: "repeat" as const,
   backgroundSize: "256px 256px",
 };

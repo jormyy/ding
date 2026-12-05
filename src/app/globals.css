@@ -73,10 +73,17 @@
   .card-meta-glitched { animation: glitched-shimmer 700ms infinite linear; outline: 1px solid rgba(168, 85, 247, 0.65); outline-offset: -1px; }
 }
 
-/* Prevent rubber-band scroll on iOS */
 html,
 body {
   overscroll-behavior: none;
+  overflow-x: hidden;
+  background-color: #0c2b18;
+}
+
+button,
+a,
+[role="button"] {
+  touch-action: manipulation;
 }
 
 /* Custom scrollbar */

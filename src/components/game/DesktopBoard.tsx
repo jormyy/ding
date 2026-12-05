@@ -96,7 +96,7 @@ export default function DesktopBoard({
           <div
             className="relative w-full aspect-square sm:aspect-auto sm:h-full"
             style={{
-              background: `url('/felt.png') repeat, ${D.feltLight}`,
+              background: `url('/felt.webp') repeat, ${D.feltLight}`,
               backgroundSize: "256px 256px",
             }}
           >

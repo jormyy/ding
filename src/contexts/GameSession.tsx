@@ -14,6 +14,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useMemo,
   useRef,
   useState,
   type ReactNode,
@@ -241,23 +242,43 @@ export function GameSessionProvider({
     router.push("/");
   }, [send, router]);
 
-  const isCustom = findPlayerById(gameState?.players ?? [], myId)?.isCustom ?? false;
+  const isCustom = useMemo(
+    () => findPlayerById(gameState?.players ?? [], myId)?.isCustom ?? false,
+    [gameState?.players, myId]
+  );
 
-  const value: GameSessionValue = {
-    code,
-    myId,
-    gameState,
-    connectionError,
-    isCustom,
-    send,
-    ding,
-    fuckoff,
-    customOutput,
-    leave,
-    dingNotifications,
-    fuckoffNotifications,
-    chaosNotifications,
-  };
+  const value = useMemo<GameSessionValue>(
+    () => ({
+      code,
+      myId,
+      gameState,
+      connectionError,
+      isCustom,
+      send,
+      ding,
+      fuckoff,
+      customOutput,
+      leave,
+      dingNotifications,
+      fuckoffNotifications,
+      chaosNotifications,
+    }),
+    [
+      code,
+      myId,
+      gameState,
+      connectionError,
+      isCustom,
+      send,
+      ding,
+      fuckoff,
+      customOutput,
+      leave,
+      dingNotifications,
+      fuckoffNotifications,
+      chaosNotifications,
+    ]
+  );
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

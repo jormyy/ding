@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, useEffect } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { GameState, Hand } from "@/lib/types";
 import { getSeatPosition, computeTableLayout } from "@/lib/seatLayout";
 import Seat from "./game/Seat";
@@ -40,8 +40,10 @@ export default function PokerTable({
     setContainerWidth(el.clientWidth);
     setContainerHeight(el.clientHeight);
     const ro = new ResizeObserver(([entry]) => {
-      setContainerWidth(entry.contentRect.width);
-      setContainerHeight(entry.contentRect.height);
+      const nextW = Math.round(entry.contentRect.width);
+      const nextH = Math.round(entry.contentRect.height);
+      setContainerWidth((prev) => (prev === nextW ? prev : nextW));
+      setContainerHeight((prev) => (prev === nextH ? prev : nextH));
     });
     ro.observe(el);
     return () => ro.disconnect();
@@ -53,14 +55,20 @@ export default function PokerTable({
   const isReveal = gameState.phase === "reveal";
   const hasSelection = selectedHandId !== null || selectedSlot !== null;
 
-  const rankMap = new Map<string, number>();
-  gameState.ranking.forEach((id, i) => { if (id !== null) rankMap.set(id, i + 1); });
+  const rankMap = useMemo(() => {
+    const map = new Map<string, number>();
+    gameState.ranking.forEach((id, i) => { if (id !== null) map.set(id, i + 1); });
+    return map;
+  }, [gameState.ranking]);
 
-  const handsByPlayer = new Map<string, Hand[]>();
-  for (const hand of gameState.hands) {
-    if (!handsByPlayer.has(hand.playerId)) handsByPlayer.set(hand.playerId, []);
-    handsByPlayer.get(hand.playerId)!.push(hand);
-  }
+  const handsByPlayer = useMemo(() => {
+    const map = new Map<string, Hand[]>();
+    for (const hand of gameState.hands) {
+      if (!map.has(hand.playerId)) map.set(hand.playerId, []);
+      map.get(hand.playerId)!.push(hand);
+    }
+    return map;
+  }, [gameState.hands]);
 
   const players = gameState.players;
   const selfIndex = Math.max(0, players.findIndex((p) => p.id === myId));
@@ -81,9 +89,13 @@ export default function PokerTable({
       ? (gameState.ranking[gameState.ranking.length - 1 - gameState.revealIndex] ?? null)
       : null;
 
-  const boardSlots = gameState.ranking
-    .map((id, i) => (id === null ? i : null))
-    .filter((i): i is number => i !== null);
+  const boardSlots = useMemo(
+    () =>
+      gameState.ranking
+        .map((id, i) => (id === null ? i : null))
+        .filter((i): i is number => i !== null),
+    [gameState.ranking]
+  );
 
   return (
     <div ref={containerRef} className="relative w-full h-full overflow-hidden">

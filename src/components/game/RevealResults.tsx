@@ -170,7 +170,7 @@ export default function RevealResults({
       className="h-[100dvh] flex flex-col overflow-hidden"
       style={{ background: D.cardBg, fontFamily: '"Inter", system-ui, sans-serif', color: D.text }}
     >
-      <div style={{ position: "absolute", inset: 0, background: `url('/felt.png') repeat, ${D.feltLight}`, backgroundSize: "256px 256px", opacity: 0.18, pointerEvents: "none", zIndex: 0 }} />
+      <div style={{ position: "absolute", inset: 0, background: `url('/felt.webp') repeat, ${D.feltLight}`, backgroundSize: "256px 256px", opacity: 0.18, pointerEvents: "none", zIndex: 0 }} />
       <div style={{ position: "absolute", inset: 0, background: `radial-gradient(ellipse at 50% 30%, ${surfaces.goldPanel} 0%, transparent 60%)`, pointerEvents: "none", zIndex: 0 }} />
 
       <RevealHeader

@@ -10,9 +10,11 @@ export function TarotArt({ variant }: TarotArtProps) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src={`/cardArt/tarot/major-${padded}.jpg`}
+      src={`/cardArt/tarot/major-${padded}.webp`}
       alt={TAROT_NAMES[idx]}
       className="card-art-img"
+      loading="lazy"
+      decoding="async"
       draggable={false}
     />
   );
